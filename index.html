@@ -3,69 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cinematic Confession</title>
-    <style>
-        body { font-family: Arial, sans-serif; background-color: #f0f0f0; }  
-        .container { width: 80%; margin: auto; overflow: hidden; }  
-        #scene { position: relative; height: 500px; overflow: hidden; background: url('scene1.jpg') no-repeat center center/cover; }
-        .message { position: absolute; bottom: 20px; left: 20px; font-size: 20px; color: white; }
-        #flower-selection { display: none; }
-    </style>
+    <title>My Story</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Cinematic Confession: A Romantic Journey</h1>
-        <div id="scene">
-            <div class="message" id="message">Welcome to the romantic confession! Choose a flower:</div>
-        </div>
-        <div id="flower-selection">
-            <button onclick="selectFlower('rose')">🌹 Rose</button>
-            <button onclick="selectFlower('daisy')">🌼 Daisy</button>
-        </div>
-    </div>
-    <script>
-        let currentScene = 1;
-        const messages = {
-            1: 'Your love story begins here...',
-            2: 'You picked a beautiful flower!',
-            3: 'What is your biggest fear in love?',
-            4: 'Love is a beautiful journey, keep going!',
-            rejection: 'Not this time, but keep your head up!'
-        };
-
-        document.getElementById('scene').onclick = function() {
-            if (currentScene === 1) {
-                currentScene++;
-                changeScene('scene2.jpg');
-            } else {
-                showFlowerSelection();
-            }
-        };
-
-        function changeScene(scene) {
-            document.getElementById('scene').style.background = `url('${scene}') no-repeat center center/cover`;
-            document.getElementById('message').innerText = messages[currentScene];
-        }
-
-        function showFlowerSelection() {
-            document.getElementById('flower-selection').style.display = 'block';
-        }
-
-        function selectFlower(flower) {
-            currentScene = 3;
-            document.getElementById('flower-selection').style.display = 'none';
-            changeScene('scene3.jpg');
-            document.getElementById('message').innerText = messages[currentScene];
-
-            setTimeout(() => {
-                askQuestion();
-            }, 2000);
-        }
-
-        function askQuestion() {
-            currentScene = 4;
-            document.getElementById('message').innerText = messages[currentScene];
-        }
-    </script>
+    <header>
+        <h1>Welcome to My Story</h1>
+    </header>
+    <main>
+        <section>
+            <h2>About Me</h2>
+            <p>This is the story of my journey...</p>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 My Story</p>
+    </footer>
 </body>
 </html>
